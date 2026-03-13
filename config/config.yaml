@@ -1,0 +1,44 @@
+# Data directories
+data_dir: ./data
+raw_dir: ./data/raw
+processed_dir: ./data/processed
+chunks_dir: ./data/chunks
+
+# Logging
+log_file: ./logs/pipeline.log
+log_level: INFO
+
+# Meilisearch configuration
+meilisearch_url: http://localhost:7700
+meilisearch_index: westbahn-knowledge
+
+# Qdrant configuration
+qdrant_url: https://28aaf643-9b0e-4799-b940-1b67ad6c14de.us-west-2-0.aws.cloud.qdrant.io
+collection_name: faq-agb
+
+# Embedding configuration
+embedding_provider: openai  # options: openai, anthropic
+embedding_model: text-embedding-3-small
+embedding_dimension: 1536
+
+# Chunking configuration
+chunk_size: 512  # target characters per chunk
+chunk_overlap: 100  # overlap between chunks
+
+# Crawl4AI configuration - Simple and reliable
+headless: true  # Run browser without GUI (set to false to see browser in action)
+viewport_width: 1920  # Browser viewport width
+viewport_height: 1080  # Browser viewport height
+js_timeout: 60000  # Page load timeout in milliseconds (60 seconds)
+
+# Screenshots for debugging
+take_screenshot: false  # Set to true to capture screenshots of pages
+screenshot_dir: ./data/screenshots  # Directory to save screenshots
+
+# Deep crawl configuration
+deep_crawl: true  # If true, crawl entire site following links from starting URL
+max_crawl_depth: 3  # Maximum depth to crawl (only used if deep_crawl=true)
+
+# PDF processing configuration
+pdf_extract_images: false  # Future enhancement: extract images from PDFs
+pdf_max_pages: null  # Maximum pages to process (null = all pages)
